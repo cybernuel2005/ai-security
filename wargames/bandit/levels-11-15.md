@@ -1,13 +1,13 @@
 # OverTheWire Bandit: Levels 11 to 15 Writeup
 
-> **Domain:** Linux Command Line, Character Translation, ROT13 Ciphers, Hexdumps, and Recursive Compressed Archives  
+> **Domain:** Linux Command Line, Character Translation, ROT13 Ciphers, Hexdumps, Recursive Compressed Archives, and SSH Identity Keys  
 > **Author:** Emmanuel | Secure AI Engineering Learning Path  
 
 ---
 
 ## Overview
 
-Continuing the OverTheWire Bandit wargame journey, Levels 11 through 15 expand our Unix command-line mastery into character-level stream manipulation (`tr`), decryption ciphers (ROT13), hexadecimal reconstruction (`xxd`), file signature inspection (`file`), and recursive compressed archive analysis (`gzip`, `bzip2`, `tar`).
+Continuing the OverTheWire Bandit wargame journey, Levels 11 through 15 expand our Unix command-line mastery into character-level stream manipulation (`tr`), decryption ciphers (ROT13), hexadecimal reconstruction (`xxd`), file signature inspection (`file`), recursive compressed archives (`gzip`, `bzip2`, `tar`), and asymmetric SSH authentication using private keys.
 
 ---
 
@@ -63,5 +63,25 @@ cat data8
 - **Magic Bytes & File Inspection (`file`):** Unix doesn't rely on file extensions; the `file` command inspects internal header signatures (magic bytes) to identify true archive types (`gzip`, `bzip2`, `tar`).
 - **Recursive Archive Peeling:** Dealing with nested layers of compression by systematically identifying, renaming with the appropriate extension, and decompressing/extracting layer by layer.
 - **Secure Temporary Directories (`mktemp -d`):** Creating isolated scratch spaces in `/tmp` to prevent workspace clutter when unpacking complex archives.
+
+---
+
+## Level 13 → Level 14
+
+### Objective
+Authenticate as user `bandit14` using the provided SSH private key stored in `sshkey.private` to read the password from `/etc/bandit_pass/bandit14`.
+
+### Commands Used
+```bash
+# On local machine / client
+chmod 600 bandit14.key
+ssh -i bandit14.key bandit14@bandit.labs.overthewire.org -p 2220
+cat /etc/bandit_pass/bandit14
+```
+
+### Key Learnings
+- **Asymmetric SSH Keys:** Using private key files (`-i`) instead of passwords for cryptographic server authentication.
+- **Strict Private Key Permissions (`chmod 600`):** OpenSSH clients reject private keys that are readable by group or others to prevent credential theft. Permissions must be strictly set to read/write for owner only (`600`).
+- **Local Client Routing:** OverTheWire blocks loopback SSH connections (`localhost`), requiring logins with private keys to be executed directly from your local machine/client rather than from inside another session.
 
 ---
