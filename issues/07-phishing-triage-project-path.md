@@ -1,0 +1,100 @@
+# Map: Phishing-Report Triage Tool — Project Path
+
+**Type:** wayfinder:map
+**Status:** open
+**Charted:** 2026-12-11
+
+## Destination
+
+One project chosen and de-risked: the phishing-report triage CLI, with its riskiest
+assumption tested by experiment and week 1 written as tasks where Emmanuel's hands are on
+the keyboard. Not a catalogue of candidate projects; not a curriculum rewrite.
+
+Reaching the end means a session can start building with nothing left to decide.
+
+## Notes
+
+- **Domain:** AI application security, reached through an IT-support task rather than a
+  chatbot demo. Layer 1 is deterministic email forensics. Layer 2 is an LLM summary, which
+  makes the email body an attacker-controlled input, which makes indirect prompt injection
+  a live problem in our own code.
+- **Constraints:** Windows + WSL2, 8GB RAM, no GPU, free tiers only, Python 3.11. Nothing
+  may require a Microsoft 365 tenant, a paid API, or sending mail to a real person.
+- **Kanon is paused.** The Claude Code subscription lapsed and the product is unshipped.
+  It is not available as a lab, and no ticket here may depend on it.
+- **Bandit is on-demand only.** When a command is needed, it is learned at that moment and
+  logged in `wargames/bandit/`. No daily level quota.
+- **Working protocol (settled):** the agent writes a spec per function, Emmanuel writes the
+  first draft, the agent fixes and explains. End of session: Emmanuel explains back, without
+  notes, what the code does and why. If he cannot, the session is not done.
+- **Tests (settled):** the agent writes the harness scaffold that runs the corpus and prints
+  precision and recall; Emmanuel writes the assertion for each check. Infrastructure is the
+  agent's, judgements are his. A test suite written entirely by the agent proves nothing
+  about the code under test.
+- **Attribution:** public repo under his name, with a "How this was built" section stating
+  that he drove with an AI pair. `Co-authored-by` trailers where the agent wrote.
+- **No spoon-feeding** (repo `AGENTS.md`): hints and questions, not copy-paste command
+  solutions, unless he asks directly.
+- **Tracker convention (local markdown):** tickets are `issues/NN-*.md` with a metadata
+  header. A ticket is on the **frontier** when it is `Status: open`, has no open blocker, and
+  carries no `Claimed by:` line. Claiming = adding `Claimed by: <name>` before work starts.
+  At most one non-research ticket is resolved per session.
+- **Refer to tickets by name**, never by bare number, in anything the human reads.
+
+## Decisions so far
+
+Settled during charting (2026-12-11). These live on the map rather than in a ticket because
+no ticket existed when they were made.
+
+- **Destination shape:** one project chosen and de-risked, not a list of options.
+- **Success criterion:** a real person puts a real input in and changes what they do because
+  of the output, plus a measurement a stranger can reproduce.
+- **Domain:** the bridge. Deterministic helpdesk tool first, LLM layer second, so the AI
+  security lesson grows out of a task rather than a demo.
+- **Shape:** own tool as the spine; one unclaimed upstream docs PR as the outside judge.
+- **Visibility:** public from day one, licence included, AI assistance disclosed.
+- **Protocol:** spec-then-draft-then-fix, with an explain-back gate each session.
+- **Project:** a phishing-report triage CLI. One `.eml` in, one page of evidence out. Five
+  checks: SPF/DKIM/DMARC as recorded, Received chain, From/Return-Path/Reply-To mismatch,
+  lookalike and punycode domains, URL extraction with defanging.
+
+## Tickets
+
+Frontier and blocked list live here because a markdown tracker has no query UI.
+
+- [Does the corpus support the five checks?](08-corpus-supports-five-checks.md) — frontier
+- [What can Python's standard library tell us about email authentication?](09-stdlib-email-authentication.md) — frontier, research
+- [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) — frontier
+- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — blocked by 08, 09
+- [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — blocked by 11
+
+## Not yet specified
+
+In scope, not yet sharp enough to ticket.
+
+- **v2 model choice.** Free Gemini tier versus `qwen2.5:1.5b` on 8GB, and where exactly the
+  untrusted body enters the prompt. Deciding this before v1 ships would be guessing.
+- **The held-out attack set.** How to keep a slice of injected samples unseen by whoever
+  writes the defence, so the score is not a grade given to itself.
+- **The real-user test.** Which helpdesk person triages twenty of their own reported
+  messages against the tool, and what consent they need to give.
+- **False positives.** Precision alone is a vanity metric; the clean-email rejection rate is
+  the axis that decides whether anyone trusts the tool.
+- **Presentation.** Whether a web view ever exists, or the CLI stays the whole product.
+- **Calendar shape.** How the docs PR and the main build share weeks without the PR eating
+  the four weeks.
+
+## Out of scope
+
+Ruled out of this effort. Scope, not sharpness.
+
+- **Password reset, MFA and joiner/mover/leaver automation.** Roughly 30% of real ticket
+  volume, but unreachable without a directory tenant he controls.
+- **Inbox connection and message sending.** The tool works on files he owns.
+- **Prompt-injection demos, LLM scanners, new jailbreak datasets, OWASP-aligned scanners.**
+  15,039 GitHub repos match "prompt injection", 780 match "LLM security scanner", and the
+  OWASP LLM Top 10 repo's issue queue is full of unclaimed scanner proposals. No signal left.
+- **MITRE ATLAS detection coverage.** ATLAS publishes zero detection entries across 235
+  techniques; filling any of that is a team's work, not a beginner's two weeks.
+- **Kanon work while the subscription is paused.**
+- **Offensive testing against systems he does not own.**

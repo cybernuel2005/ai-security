@@ -26,7 +26,7 @@ A battle-tested, practical learning roadmap and project specification to transit
 ## Not yet specified
 
 - Portfolio presentation, GitHub documentation strategy, and resume packaging for Ghanaian and remote tech markets.
-- Open-source AI security contribution pathway (e.g., contributing test cases to OWASP LLM project, Guardrails AI Hub validators, or Garak probes).
+- Open-source AI security contribution pathway — now ticketed inside the project effort, see [Phishing-Report Triage Tool — Project Path](issues/07-phishing-triage-project-path.md).
 - Production deployment of secured SMS on zero-cost free tiers (Render, Supabase free tier, Hugging Face Spaces).
 - Specification of the capstone security evaluation test suite (Ticket #05 is drafted but not yet executed).
 

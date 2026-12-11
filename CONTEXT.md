@@ -156,6 +156,13 @@ PHASE 2 (Weeks 9–12): AI Application Security
 
 ## Where Emmanuel Is Right Now
 
+**Current effort (2026-12-11):** Bandit has been demoted to on-demand only, and the path is
+now project-led. The active effort is
+[issues/07-phishing-triage-project-path.md](issues/07-phishing-triage-project-path.md) — a
+phishing-report triage CLI, built hands-on, whose LLM layer becomes a real indirect
+prompt-injection target in v2. Read that map before starting work. **Kanon is paused** (Claude
+Code subscription lapsed, product unshipped); do not plan around it as a lab.
+
 **Status as of 2026-11-29:** Phase 0 Day 1 completed successfully!
 - **WSL2 Ubuntu:** Installed and configured (`cybernuel@Cybernuel-PC`).
 - **OverTheWire Bandit:** Completed Levels 0, 1, 2, 3, and 4.
