@@ -57,15 +57,19 @@ no ticket existed when they were made.
 - **Project:** a phishing-report triage CLI. One `.eml` in, one page of evidence out. Five
   checks: SPF/DKIM/DMARC as recorded, Received chain, From/Return-Path/Reply-To mismatch,
   lookalike and punycode domains, URL extraction with defanging.
+- [What can Python's standard library tell us about email authentication?](09-stdlib-email-authentication.md):
+  stdlib plus `publicsuffixlist`, nothing more, and keep the raw bytes because no `email`
+  policy preserves what a signature needs. `Authentication-Results` is forgeable, so trust
+  only the top-most one from a recognised provider. DMARC is now RFC 9989. The machine runs
+  CPython 3.14.5, not 3.11 as `CONTEXT.md` claims.
 
 ## Tickets
 
 Frontier and blocked list live here because a markdown tracker has no query UI.
 
 - [Does the corpus support the five checks?](08-corpus-supports-five-checks.md) — frontier
-- [What can Python's standard library tell us about email authentication?](09-stdlib-email-authentication.md) — frontier, research
 - [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) — frontier
-- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — blocked by 08, 09
+- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — blocked by 08
 - [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — blocked by 11
 
 ## Not yet specified

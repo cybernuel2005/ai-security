@@ -3,7 +3,7 @@
 **Map:** [Phishing-Report Triage Tool — Project Path](07-phishing-triage-project-path.md)
 **Type:** wayfinder:grilling (HITL)
 **Status:** open
-**Blocked by:** [Does the corpus support the five checks?](08-corpus-supports-five-checks.md), [What can Python's standard library tell us about email authentication?](09-stdlib-email-authentication.md)
+**Blocked by:** [Does the corpus support the five checks?](08-corpus-supports-five-checks.md)
 
 ## Question
 

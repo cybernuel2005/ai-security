@@ -23,5 +23,21 @@ A systematic method for analyzing application security risks categorized by:
 - **R**epudiation
 - **I**nformation disclosure
 - **D**enial of service
-- **E**levation of privilege
+- **E**levation of privilege  
 Applied to AI systems to identify boundaries between users, application logic, vector stores, external tools, and the LLM.
+
+### SPF (Sender Policy Framework)
+A DNS-published list of servers authorised to send mail on behalf of a domain, checked by the receiving server against the connecting IP address. It authenticates the *envelope* sender, not the visible `From:` header, so passing SPF does not by itself mean the message is legitimate.
+
+### DKIM (DomainKeys Identified Mail)
+A cryptographic signature added by a sending domain, covering selected headers and the body, verified against a public key published in DNS. It proves the message was signed by someone holding that domain's private key and was not altered in transit. It says nothing about whether the sender *intended* to send it.
+
+### DMARC (Domain-based Message Authentication, Reporting and Conformance)
+A policy that ties SPF and DKIM results back to the domain in the visible `From:` header, through **identifier alignment**, and tells receivers what to do when that alignment fails. Its current standard is RFC 9989 (2026), which obsoletes RFC 7489 and 9091. Alignment is either **strict** (identical domain) or **relaxed** (shared organisational domain, which requires the Public Suffix List).
+
+### Authentication-Results
+A trace header added by a receiving mail server, recording the SPF, DKIM, DMARC and ARC verdicts it reached. Because it is a header, any sender can forge one; trust depends on which server wrote it, which is identified by the `authserv-id` and by its position at the top of the trace block.
+
+### Trace Field
+A header prepended by each mail server a message passes through, such as `Received` and `Authentication-Results`. Newer fields sit above older ones, so the top of the block is the closest to the final recipient and the most likely to have been written by a server you trust.
+
