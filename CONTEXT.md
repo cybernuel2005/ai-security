@@ -110,18 +110,32 @@ AI security/
 ├── CONTEXT.md                          ← THIS FILE — read first in every new session
 ├── map.md                              ← Wayfinder map — decisions index
 ├── GLOSSARY.md                         ← Domain terminology definitions
+├── profile-readme-draft.md             ← GitHub profile README draft
+├── probes/                             ← disposable evidence scripts that had to be kept
+│   ├── 08-corpus-probe.py              ← header-presence probe for the corpus question
+│   └── 08-corpus-probe-output.txt      ← its full output
+├── scratch/                            ← gitignored: corpora, throwaway files
 │
 ├── research/
-│   ├── 01-free-curriculum-resources.md ← Full primary-source resource guide (12-week plan)
-│   ├── 02-hardware-and-local-runtime-spec.md ← 8GB RAM spec, Ollama config, free APIs
-│   └── 03-school-management-system-threat-model.md ← STRIDE + OWASP LLM threat model
+│   ├── 01-free-curriculum-resources.md
+│   ├── 02-hardware-and-local-runtime-spec.md
+│   ├── 03-school-management-system-threat-model.md
+│   ├── 04-python-email-authentication-facts.md
+│   ├── 05-corpora-with-trace-headers.md ← which corpus can judge check one
+│   └── linkedin-storytelling-playbook.md
+│
+├── wargames/bandit/                    ← levels 0-15 writeups (on-demand only now)
 │
 └── issues/
-    ├── 01-free-curriculum-resources.md ← Status: resolved
-    ├── 02-hardware-and-local-runtime-spec.md ← Status: resolved
-    ├── 03-school-management-system-threat-model.md ← Status: resolved
-    ├── 04-it-helpdesk-to-ai-security-stepping-stone-milestones.md ← THE ROADMAP (resolved)
-    └── 05-automated-security-eval-testsuite-spec.md ← Eval suite spec (open — execute in Phase 2)
+    ├── 01-05  ← curriculum, hardware, threat model, roadmap, eval suite spec
+    ├── 06-portfolio-and-documentation-map.md (resolved)
+    ├── 07-phishing-triage-project-path.md  ← THE ACTIVE MAP
+    ├── 08-corpus-supports-five-checks.md (resolved — kill criterion tripped)
+    ├── 09-stdlib-email-authentication.md (resolved)
+    ├── 10-definition-of-correct-verdict.md (blocked by 13)
+    ├── 11-bootstrap-repo-and-git-loop.md (frontier — his hands)
+    ├── 12-choose-upstream-docs-gap.md (blocked by 11)
+    └── 13-which-corpus-can-judge-check-one.md (frontier)
 ```
 
 ---
@@ -156,25 +170,34 @@ PHASE 2 (Weeks 9–12): AI Application Security
 
 ## Where Emmanuel Is Right Now
 
-**Current effort (2026-12-11):** Bandit has been demoted to on-demand only, and the path is
-now project-led. The active effort is
+**Current effort (2026-12-13):** project-led. The active map is
 [issues/07-phishing-triage-project-path.md](issues/07-phishing-triage-project-path.md) — a
-phishing-report triage CLI, built hands-on, whose LLM layer becomes a real indirect
-prompt-injection target in v2. Read that map before starting work. **Kanon is paused** (Claude
-Code subscription lapsed, product unshipped); do not plan around it as a lab.
+phishing-report triage CLI, one `.eml` in and one page of evidence out, whose LLM layer becomes
+a real indirect prompt-injection target in v2. Read that map before starting work. **Kanon is
+paused** (subscription lapsed, product unshipped); do not plan around it as a lab. **Bandit is
+on-demand only** — no level quota, learn a command when the work needs it and log it in
+`wargames/bandit/`. Levels 0–15 are written up.
 
-**Status as of 2026-11-29:** Phase 0 Day 1 completed successfully!
-- **WSL2 Ubuntu:** Installed and configured (`cybernuel@Cybernuel-PC`).
-- **OverTheWire Bandit:** Completed Levels 0, 1, 2, 3, and 4.
-- **Current Standing:** Ready to start **Level 5** next session.
-- **Level 5 Password (Saved):** `6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG`
+**What the last sessions settled:**
 
-**Next Session Task:**
-```
-1. SSH into bandit5: ssh bandit5@bandit.labs.overthewire.org -p 2220
-2. Password: 6C7h9GD8M6ai5nr7wo1RonrzFjj9yIrG
-3. Complete Bandit Level 5 (find file by size 1033 bytes, human-readable, non-executable).
-```
+- Check one (SPF/DKIM/DMARC as recorded) has a method and no judge. The SpamAssassin corpus
+  carries **zero** authentication headers across all 4,396 messages, 2003 and 2005 sets alike,
+  because the data predates the standards. Kill criterion tripped, evidence in `probes/`.
+  Follow-on: [Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md).
+- Three rules bind v1 regardless: absence of an auth header is never phishing evidence; the
+  `From:`/`Return-Path:` mismatch check fires on legitimate mailing lists more than on spam
+  (36/50 vs 9/50) and needs a list condition; `Date:` is attacker-controlled and malformed in
+  the wild, so it is shown as unverified and never used to filter or sort.
+- Two-layer public surface: this notebook owns the *why*, the tool's own repo
+  (`Software and AI Engineering Course/phishing-triage/`, beside this folder, never inside it)
+  owns the *what*. One tagged release and one post per milestone.
+- `CONTEXT.md` is behind on this one point: the machine runs **CPython 3.14.5**, not 3.11.
+
+**Next session task:** the two frontier tickets are
+[Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md)
+(research, agent can run it) and
+[Bootstrap the public repo and run the git loop by hand](issues/11-bootstrap-repo-and-git-loop.md)
+(his hands, not the agent's).
 
 ---
 
