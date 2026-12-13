@@ -62,6 +62,17 @@ no ticket existed when they were made.
   policy preserves what a signature needs. `Authentication-Results` is forgeable, so trust
   only the top-most one from a recognised provider. DMARC is now RFC 9989. The machine runs
   CPython 3.14.5, not 3.11 as `CONTEXT.md` claims.
+- **Corpus verdict (2026-12-13).** Check one has a method and no judge. The SpamAssassin
+  corpus carries zero authentication headers across all 4,396 messages, 2003 and 2005 sets
+  alike, because the data predates SPF, DKIM and DMARC; the kill criterion in
+  [Does the corpus support the five checks?](08-corpus-supports-five-checks.md) tripped, and the
+  follow-on is [Which corpus, if any, can judge check one?](13-which-corpus-can-judge-check-one.md).
+  Three rules survived the probe and bind v1 whatever the corpus answer turns out to be:
+  absence of an auth header is never evidence of phishing (it would flag every old message in
+  the world); the `From:`/`Return-Path:` mismatch check fires on legitimate mailing lists more
+  often than on spam (36/50 against 9/50) and needs a list condition before it counts as a
+  check; `Date:` is attacker-controlled and malformed in the wild (year 102, year 1980), so it
+  is displayed as unverified and never used to filter or sort.
 - **Public surface (2026-12-13).** Two layers, one thread. This notebook stays private and
   owns the *why*: the map, tickets, kill criteria, dead ends, career notes. The tool's own
   repo, `Software and AI Engineering Course/phishing-triage/`, owns the *what*: code, README,
@@ -89,9 +100,11 @@ no ticket existed when they were made.
 
 Frontier and blocked list live here because a markdown tracker has no query UI.
 
-- [Does the corpus support the five checks?](08-corpus-supports-five-checks.md) — frontier
+- [Does the corpus support the five checks?](08-corpus-supports-five-checks.md) — **resolved
+  2026-12-13: kill criterion tripped, 0 of 4,396 messages carry auth headers**
+- [Which corpus, if any, can judge check one?](13-which-corpus-can-judge-check-one.md) — frontier
 - [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) — frontier
-- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — blocked by 08
+- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — blocked by 13
 - [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — blocked by 11
 
 ## Not yet specified

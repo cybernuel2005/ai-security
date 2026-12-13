@@ -1,0 +1,62 @@
+
+==============================================================
+SPAM   sampled 50 of 501 files (0 skipped as not-a-message)
+==============================================================
+  messages carrying ANY authentication header : 0/50
+    Authentication-Results   present in 0/50
+    Received-SPF             present in 0/50
+    DKIM-Signature           present in 0/50
+    ARC-Seal                 present in 0/50
+    ARC-*                    present in 0/50
+  Authentication-Results present in          : 0/50
+    authserv-id values seen                  : none
+  Date year range                            : 102-2002
+  From: domain != Return-Path: domain        : 9/50
+    one side missing (unparsed)              : 6/50
+  mean Received: hops                        : 4.44
+
+==============================================================
+SPAM_2   sampled 50 of 1397 files (0 skipped as not-a-message)
+==============================================================
+  messages carrying ANY authentication header : 0/50
+    Authentication-Results   present in 0/50
+    Received-SPF             present in 0/50
+    DKIM-Signature           present in 0/50
+    ARC-Seal                 present in 0/50
+    ARC-*                    present in 0/50
+  Authentication-Results present in          : 0/50
+    authserv-id values seen                  : none
+  Date year range                            : 1980-2002
+  From: domain != Return-Path: domain        : 8/50
+    one side missing (unparsed)              : 4/50
+  mean Received: hops                        : 3.08
+
+==============================================================
+EASY_HAM   sampled 50 of 2501 files (0 skipped as not-a-message)
+==============================================================
+  messages carrying ANY authentication header : 0/50
+    Authentication-Results   present in 0/50
+    Received-SPF             present in 0/50
+    DKIM-Signature           present in 0/50
+    ARC-Seal                 present in 0/50
+    ARC-*                    present in 0/50
+  Authentication-Results present in          : 0/50
+    authserv-id values seen                  : none
+  Date year range                            : 2002-2002
+  From: domain != Return-Path: domain        : 36/50
+    one side missing (unparsed)              : 0/50
+  mean Received: hops                        : 7.22
+
+==============================================================
+FULL CORPUS SCAN (every real message in every folder)
+==============================================================
+  spam         500 messages  Authentication-Results=0  Received-SPF=0  DKIM-Signature=0  ARC-Seal=0  ARC-*=0
+  spam_2      1396 messages  Authentication-Results=0  Received-SPF=0  DKIM-Signature=0  ARC-Seal=0  ARC-*=0
+  easy_ham    2500 messages  Authentication-Results=0  Received-SPF=0  DKIM-Signature=0  ARC-Seal=0  ARC-*=0
+
+==============================================================
+VERDICT
+==============================================================
+  spam sample carrying any auth header : 0/50
+  kill criterion (fewer than 25)  : TRIPPED
+  Check one is NOT testable against this corpus. Reshape before code.

@@ -2,9 +2,9 @@
 
 **Map:** [Phishing-Report Triage Tool — Project Path](07-phishing-triage-project-path.md)
 **Type:** wayfinder:prototype (HITL)
-**Status:** open
+**Status:** resolved
 **Blocked by:** none
-**Claimed by:** Emmanuel (2026-12-13)
+**Claimed by:** Emmanuel (2026-12-13) — resolved same day
 
 ## Question
 
@@ -87,4 +87,66 @@ together with the final script so the measurement is reproducible.
 
 ## Answer
 
-<!-- filled on resolution -->
+**Kill criterion tripped. Check one cannot be judged by this corpus: 0 of 4,396 messages
+carry any authentication header.**
+
+Measured 2026-12-13 with `python probes/08-corpus-probe.py` from the repo root, after
+downloading `20030228_easy_ham`, `20030228_spam` and `20050311_spam_2` into `scratch/`.
+Deterministic sample: filenames sorted, first 50 real messages per folder.
+
+| Folder | Era | Sampled | Any auth header | Auth-Results | Received-SPF | DKIM-Sig | ARC-\* | Date years | From ≠ Return-Path | Mean `Received:` |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `spam` | 2003 | 50 of 501 | **0/50** | 0 | 0 | 0 | 0 | 102–2002 | 9/50 (+6 unparsed) | 4.44 |
+| `spam_2` | 2005 | 50 of 1397 | **0/50** | 0 | 0 | 0 | 0 | 1980–2002 | 8/50 (+4 unparsed) | 3.08 |
+| `easy_ham` | 2003 | 50 of 2501 | **0/50** | 0 | 0 | 0 | 0 | 2002–2002 | 36/50 | 7.22 |
+
+Every message in every folder, not just the sample:
+
+| Folder | Messages | Authentication-Results | Received-SPF | DKIM-Signature | ARC-\* |
+|---|---|---|---|---|---|
+| `spam` | 500 | 0 | 0 | 0 | 0 |
+| `spam_2` | 1396 | 0 | 0 | 0 | 0 |
+| `easy_ham` | 2500 | 0 | 0 | 0 | 0 |
+
+The 2005 set was pulled in specifically to test "a newer tarball fixes it". It does not. The
+data predates the standards: SPF was a draft in 2003, DKIM arrived in 2007, DMARC in 2012.
+
+### What this forces, beyond the headline
+
+1. **Absence is not evidence.** A rule like "no `Authentication-Results` ⇒ suspicious" would
+   flag 100% of this corpus, and every 2003-era message in the wild. Check one may report what
+   is present and say nothing when nothing is; it may never infer from silence. This is a base
+   rate problem, not a tuning problem.
+2. **`Return-Path` is rewritten by mailing lists.** On legitimate ham, `From:` and
+   `Return-Path:` disagree 36 times out of 50 — more often than on spam (9 of 50). The mismatch
+   check, written plainly, fires mostly on legitimate mail. It needs a list condition
+   (`List-Id`, `List-Post`, `Precedence: bulk`) before it can be called a check at all.
+3. **`Date:` is attacker-controlled and often malformed.** `Thu, 22 Aug 0102` parsed cleanly as
+   year 102; 2005 spam claims 1980. Anything that sorts or filters on `Date:` needs sanity
+   bounds, and no evidence page should present a date without saying it is unverified.
+4. **The files are single-message mbox.** Line 1 is a `From ` separator, which the parser drops
+   by itself. `cmds` is a shell script of `mv` lines that parses into zero headers — so the
+   filter is "the parse produced at least one header", never an extension or a filename.
+5. **Classes are 2500 : 500.** Equal samples are right for the header question. Precision and
+   recall later must respect the real ratio or the numbers will flatter the tool.
+
+### What to do next
+
+The check set must be reshaped before product code, and that choice belongs to a ticket, not
+to this one: see [Which corpus, if any, can judge check one?](13-which-corpus-can-judge-check-one.md).
+Three shapes are on the table there — a modern corpus, check one demoted to unjudged evidence,
+or a synthesised set (which grades its own homework and should lose).
+
+### Reproducibility
+
+`probes/08-corpus-probe.py` and its full output, `probes/08-corpus-probe-output.txt`, are
+committed. Re-run: download the three tarballs from
+`https://spamassassin.apache.org/old/publiccorpus/` into `scratch/`, unpack with
+`tar -xjf`, then run the script. `scratch/` is gitignored; the corpus is never committed.
+
+### Process note
+
+The script was written by the agent, at Emmanuel's request, and he did not draft it. The map's
+protocol says he writes the first draft, so the explain-back gate for this script is
+**outstanding**: `.tar.bz2` being two stacked layers, `.get()` versus `.get_all()`, and why
+`read_bytes()` precedes `message_from_bytes()`.
