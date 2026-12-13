@@ -23,3 +23,6 @@ ehthumbs.db
 temp/
 dist/
 build/
+
+# Disposable probes and downloaded corpora (evidence lives in issues/, not here)
+scratch/

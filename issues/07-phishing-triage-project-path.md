@@ -62,6 +62,28 @@ no ticket existed when they were made.
   policy preserves what a signature needs. `Authentication-Results` is forgeable, so trust
   only the top-most one from a recognised provider. DMARC is now RFC 9989. The machine runs
   CPython 3.14.5, not 3.11 as `CONTEXT.md` claims.
+- **Public surface (2026-12-13).** Two layers, one thread. This notebook stays private and
+  owns the *why*: the map, tickets, kill criteria, dead ends, career notes. The tool's own
+  repo, `Software and AI Engineering Course/phishing-triage/`, owns the *what*: code, README,
+  PRs, releases, `docs/decisions/`. It sits beside this folder, never inside it — a git repo
+  inside a git repo becomes a gitlink and both histories stop tracking files.
+  The thread between them:
+  - Commit and PR bodies state the reasoning in prose, never "closes ticket 08". A private
+    ticket number is a dead link to a public reader; the sentence says the same thing and
+    survives the move. This is why tickets are referred to by name.
+  - One tagged release per milestone, with notes that state the outcome. No project board,
+    issue templates, or CI badges while it is one person and four tickets. Board trigger:
+    a second contributor, or three repos running at once.
+  - `docs/decisions/` in the public repo carries the only choices a reader needs to trust the
+    code — raw bytes for signatures, top-most `Authentication-Results` only.
+  - Milestone ladder, one rung = one release note = one post's Proof slot:
+    M0 repo + first PR merged · M1 v0.1 five checks and a reproducible precision/recall
+    table · M2 v0.2 LLM layer surviving a held-out injection set · M3 v1.0 the real-user
+    test · side rail the upstream docs PR as the outside judge.
+  - Posting rule: one post per artifact, never per day. No artifact, no post. The
+    `content idea:` convention files the video version with its proof note.
+  - Whether this notebook is ever made public is a separate, deliberate decision. It holds
+    career strategy and Kanon notes, so it is not a side effect of building in public.
 
 ## Tickets
 
