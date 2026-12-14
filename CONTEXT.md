@@ -170,36 +170,48 @@ PHASE 2 (Weeks 9–12): AI Application Security
 
 ## Where Emmanuel Is Right Now
 
-**Current effort (2026-12-13):** project-led. The active map is
+**Current effort (2026-12-14):** project-led. The active map is
 [issues/07-phishing-triage-project-path.md](issues/07-phishing-triage-project-path.md) — a
-phishing-report triage CLI, one `.eml` in and one page of evidence out, whose LLM layer becomes
-a real indirect prompt-injection target in v2. Read that map before starting work. **Kanon is
-paused** (subscription lapsed, product unshipped); do not plan around it as a lab. **Bandit is
-on-demand only** — no level quota, learn a command when the work needs it and log it in
-`wargames/bandit/`. Levels 0–15 are written up.
+phishing-report triage CLI: point it at a folder of exported `.eml` files, get a ranked triage
+queue and one self-contained HTML evidence page per message, whose LLM layer becomes a real
+indirect prompt-injection target in v2. Read that map before starting work. **Kanon is paused**
+(subscription lapsed, product unshipped); do not plan around it as a lab. **Bandit is on-demand
+only** — no level quota, learn a command when the work needs it and log it in `wargames/bandit/`.
+Levels 0–15 are written up.
 
-**What the last sessions settled:**
+**What the last two sessions settled:**
 
-- Check one (SPF/DKIM/DMARC as recorded) has a method and no judge. The SpamAssassin corpus
-  carries **zero** authentication headers across all 4,396 messages, 2003 and 2005 sets alike,
-  because the data predates the standards. Kill criterion tripped, evidence in `probes/`.
-  **Resolved 2026-12-14:** no free single corpus clears the bar, so the judge is two-source —
-  Nazario's yearly phishing files for recall, Apache/IETF archives for the false-positive
-  bound. Detail in [Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md).
+- Check one (SPF/DKIM/DMARC as recorded) began with a method and no judge. The SpamAssassin
+  corpus carries **zero** authentication headers across all 4,396 messages, 2003 and 2005 sets
+  alike, because the data predates the standards; the kill criterion tripped, evidence in
+  `probes/`. **Resolved 2026-12-14:** no free single corpus clears the bar, so the judge is
+  two-source — Nazario's yearly phishing files for recall, Apache/IETF archives for the
+  false-positive bound, which is quoted as a bound and never as a point estimate. Detail in
+  [Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md)
+  and [the research note](research/05-corpora-with-trace-headers.md).
 - Three rules bind v1 regardless: absence of an auth header is never phishing evidence; the
   `From:`/`Return-Path:` mismatch check fires on legitimate mailing lists more than on spam
   (36/50 vs 9/50) and needs a list condition; `Date:` is attacker-controlled and malformed in
   the wild, so it is shown as unverified and never used to filter or sort.
+- Presentation and unit of work are decided: a CLI writing self-contained HTML pages, no server
+  or database, and the unit is a **folder** rather than one file, because single-message
+  analysis is already solved free and batch is not.
 - Two-layer public surface: this notebook owns the *why*, the tool's own repo
   (`Software and AI Engineering Course/phishing-triage/`, beside this folder, never inside it)
   owns the *what*. One tagged release and one post per milestone.
-- `CONTEXT.md` is behind on this one point: the machine runs **CPython 3.14.5**, not 3.11.
+- The machine runs **CPython 3.14.5**; every mention of 3.11 in this repo has been corrected.
 
 **Next session task:** the two frontier tickets are
-[Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md)
-(research, agent can run it) and
-[Bootstrap the public repo and run the git loop by hand](issues/11-bootstrap-repo-and-git-loop.md)
-(his hands, not the agent's).
+[What exactly counts as a correct verdict?](issues/10-definition-of-correct-verdict.md)
+(a conversation with him: label set, rubric table, which ten emails, what "looks clean" means)
+and [Bootstrap the public repo and run the git loop by hand](issues/11-bootstrap-repo-and-git-loop.md)
+(his hands, not the agent's). Ticket 12, the upstream docs gap, unblocks the moment 11 resolves.
+
+**Open debt:** the corpus probe script was written by the agent at his request, so the
+explain-back for it is **outstanding**, recorded in
+[Does the corpus support the five checks?](issues/08-corpus-supports-five-checks.md): `.tar.bz2`
+as two stacked layers, `.get()` versus `.get_all()`, and why `read_bytes()` precedes
+`message_from_bytes()`. Do not treat it as done.
 
 ---
 

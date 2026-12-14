@@ -83,6 +83,20 @@ no ticket existed when they were made.
   several `Authentication-Results` on one message, SPF only in `Received-SPF`, and `dmarc=none` as
   the normal case on hostile mail. PhishPLENS was ruled out for anonymising exactly the headers
   the check reads — a reminder that "modern, labelled, `.eml`" is not the same as "usable".
+- **Presentation (2026-12-14).** V1 is a CLI that writes one **self-contained HTML evidence
+  page** per message: no server, no login, no database, no network calls, no external CSS or
+  JS. The interface is the report, because the user's workflow ends in a ticket comment and a
+  file opens anywhere without an install. Escaping is a security requirement here, not a style
+  choice — the email body is untrusted text rendered into HTML, i.e. stored XSS in our own
+  artefact if it is missed. A web view stays deferred; its trigger is a second person who
+  cannot use a terminal, or a real-user test showing the queue needs sharing.
+- **Unit of work (2026-12-14).** V1's unit is a **folder, not a file**: point it at a mailbox
+  export, get a ranked triage queue plus one evidence page per message. Reason: analysing a
+  single message is already solved free (MxToolbox, DMARC.AI, PhishTool, several browser-only
+  tools), and none of them batch. Batch is the gap that makes the tool worth existing, and it
+  is what a helpdesk person actually faces after a report wave. Consequence: the queue summary
+  — counts by verdict and a suggested triage order — is part of v1, not a later nicety.
+  Revisit if the real-user test shows people triage one message at a time anyway.
 - **Public surface (2026-12-13).** Two layers, one thread. This notebook stays private and
   owns the *why*: the map, tickets, kill criteria, dead ends, career notes. The tool's own
   repo, `Software and AI Engineering Course/phishing-triage/`, owns the *what*: code, README,
@@ -130,7 +144,6 @@ In scope, not yet sharp enough to ticket.
   messages against the tool, and what consent they need to give.
 - **False positives.** Precision alone is a vanity metric; the clean-email rejection rate is
   the axis that decides whether anyone trusts the tool.
-- **Presentation.** Whether a web view ever exists, or the CLI stays the whole product.
 - **Calendar shape.** How the docs PR and the main build share weeks without the PR eating
   the four weeks.
 
