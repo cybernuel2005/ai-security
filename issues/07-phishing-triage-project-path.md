@@ -18,7 +18,7 @@ Reaching the end means a session can start building with nothing left to decide.
   chatbot demo. Layer 1 is deterministic email forensics. Layer 2 is an LLM summary, which
   makes the email body an attacker-controlled input, which makes indirect prompt injection
   a live problem in our own code.
-- **Constraints:** Windows + WSL2, 8GB RAM, no GPU, free tiers only, Python 3.11. Nothing
+- **Constraints:** Windows + WSL2, 8GB RAM, no GPU, free tiers only, Python 3.14.5. Nothing
   may require a Microsoft 365 tenant, a paid API, or sending mail to a real person.
 - **Kanon is paused.** The Claude Code subscription lapsed and the product is unshipped.
   It is not available as a lab, and no ticket here may depend on it.
@@ -73,6 +73,16 @@ no ticket existed when they were made.
   often than on spam (36/50 against 9/50) and needs a list condition before it counts as a
   check; `Date:` is attacker-controlled and malformed in the wild (year 102, year 1980), so it
   is displayed as unverified and never used to filter or sort.
+- **Corpus judge (2026-12-14).** Check one gets a judge after all, but a two-source one, because
+  no free single corpus keeps the trace block *and* both outcomes. Recall comes from Nazario's
+  yearly phishing files (2025: 481 messages, 481 with `Authentication-Results`, CC BY 4.0,
+  hand-classified); the false-positive side comes from Apache's public list archive (licence-clean,
+  scriptable, zero failures) plus a thin IETF sample for the rare genuine ham failure. Precision
+  is therefore quoted as a **bound**, not a point estimate, and the class ratio is printed beside
+  every score. Four measured header shapes become parser fixtures: no `authserv-id` (Microsoft),
+  several `Authentication-Results` on one message, SPF only in `Received-SPF`, and `dmarc=none` as
+  the normal case on hostile mail. PhishPLENS was ruled out for anonymising exactly the headers
+  the check reads — a reminder that "modern, labelled, `.eml`" is not the same as "usable".
 - **Public surface (2026-12-13).** Two layers, one thread. This notebook stays private and
   owns the *why*: the map, tickets, kill criteria, dead ends, career notes. The tool's own
   repo, `Software and AI Engineering Course/phishing-triage/`, owns the *what*: code, README,
@@ -102,9 +112,10 @@ Frontier and blocked list live here because a markdown tracker has no query UI.
 
 - [Does the corpus support the five checks?](08-corpus-supports-five-checks.md) — **resolved
   2026-12-13: kill criterion tripped, 0 of 4,396 messages carry auth headers**
-- [Which corpus, if any, can judge check one?](13-which-corpus-can-judge-check-one.md) — frontier
+- [Which corpus, if any, can judge check one?](13-which-corpus-can-judge-check-one.md) —
+  **resolved 2026-12-14: no single corpus; a documented two-source judge**
 - [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) — frontier
-- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — blocked by 13
+- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — frontier
 - [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — blocked by 11
 
 ## Not yet specified

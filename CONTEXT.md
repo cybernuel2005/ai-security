@@ -183,7 +183,9 @@ on-demand only** — no level quota, learn a command when the work needs it and 
 - Check one (SPF/DKIM/DMARC as recorded) has a method and no judge. The SpamAssassin corpus
   carries **zero** authentication headers across all 4,396 messages, 2003 and 2005 sets alike,
   because the data predates the standards. Kill criterion tripped, evidence in `probes/`.
-  Follow-on: [Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md).
+  **Resolved 2026-12-14:** no free single corpus clears the bar, so the judge is two-source —
+  Nazario's yearly phishing files for recall, Apache/IETF archives for the false-positive
+  bound. Detail in [Which corpus, if any, can judge check one?](issues/13-which-corpus-can-judge-check-one.md).
 - Three rules bind v1 regardless: absence of an auth header is never phishing evidence; the
   `From:`/`Return-Path:` mismatch check fires on legitimate mailing lists more than on spam
   (36/50 vs 9/50) and needs a list condition; `Date:` is attacker-controlled and malformed in
