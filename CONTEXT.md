@@ -132,10 +132,10 @@ AI security/
     ├── 07-phishing-triage-project-path.md  ← THE ACTIVE MAP
     ├── 08-corpus-supports-five-checks.md (resolved — kill criterion tripped)
     ├── 09-stdlib-email-authentication.md (resolved)
-    ├── 10-definition-of-correct-verdict.md (blocked by 13)
-    ├── 11-bootstrap-repo-and-git-loop.md (frontier — his hands)
-    ├── 12-choose-upstream-docs-gap.md (blocked by 11)
-    └── 13-which-corpus-can-judge-check-one.md (frontier)
+    ├── 10-definition-of-correct-verdict.md (resolved)
+    ├── 11-bootstrap-repo-and-git-loop.md (resolved)
+    ├── 12-choose-upstream-docs-gap.md (frontier)
+    └── 13-which-corpus-can-judge-check-one.md (resolved)
 ```
 
 ---
@@ -201,17 +201,25 @@ Levels 0–15 are written up.
   owns the *what*. One tagged release and one post per milestone.
 - The machine runs **CPython 3.14.5**; every mention of 3.11 in this repo has been corrected.
 
+- **Verdict rubric settled (2026-12-19, grilling).** One deterministic verdict per message:
+  `phishing`, `cannot tell`, or `clean`. Positive signals are a trusted top-most auth failure,
+  a non-list address mismatch, and a lookalike/punycode sender or URL host against a configurable
+  protected-domain list; any signal gives `phishing`, otherwise a trusted top-most
+  `Authentication-Results` on a parseable message gives `clean`, otherwise `cannot tell`. Ten
+  acceptance emails are frozen from the two-source judge (4 obvious phishing + 4 obvious clean
+  + 2 hard phishing): zero errors on the eight obvious, at most one `cannot tell` on the hard
+  pair, never `clean` on a phishing sample. Detail in
+  [What exactly counts as a correct verdict?](issues/10-definition-of-correct-verdict.md).
 - **Public repo is live (2026-12-19).** Sibling repo
   <https://github.com/cybernuel2005/phishing-triage> (public, MIT, `main`) carries `LICENSE`,
-  `.gitignore`, README skeleton and `docs/decisions/` 0001–0002. Two PRs merged:
-  #1 (parsing decisions) and #2 (HTML evidence page + escaping). **Ticket 11 is resolved**,
+  `.gitignore`, README skeleton and `docs/decisions/` 0001–0003. Three PRs merged:
+  #1 (parsing decisions), #2 (HTML evidence page + escaping) and #3 (three-verdict rubric and
+  acceptance bar, record 0003). **Ticket 11 is resolved**,
   with a caveat recorded in it: loop 1 was Emmanuel's hands; the second loop was agent-run at
   his request, so a from-memory loop at the next session would settle the "lands" half.
 
-**Next session task:** the two frontier tickets are
-[What exactly counts as a correct verdict?](issues/10-definition-of-correct-verdict.md)
-(a conversation with him: label set, rubric table, which ten emails, what "looks clean" means)
-and [Which unclaimed docs gap becomes the outside judge?](issues/12-choose-upstream-docs-gap.md)
+**Next session task:** the frontier ticket is
+[Which unclaimed docs gap becomes the outside judge?](issues/12-choose-upstream-docs-gap.md)
 (unblocked 2026-12-19: pick Garak's TBSA docs issue or Guardrails AI's validator-listing issue).
 Optionally open with a from-memory branch/PR loop to close ticket 11's caveat.
 

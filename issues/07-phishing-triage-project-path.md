@@ -99,9 +99,19 @@ no ticket existed when they were made.
   Revisit if the real-user test shows people triage one message at a time anyway.
 - **Public repo bootstrapped (2026-12-19).** <https://github.com/cybernuel2005/phishing-triage>
   is public under MIT on `main`, with `LICENSE`, `.gitignore`, the README skeleton and
-  `docs/decisions/` opened by records 0001 (raw bytes + top-most `Authentication-Results`)
-  and 0002 (self-contained HTML evidence page; escaping is a security requirement).
-  PRs #1 and #2 are merged; ticket 11 no longer blocks the docs-gap ticket.
+  `docs/decisions/` opened by records 0001 (raw bytes + top-most `Authentication-Results`),
+  0002 (self-contained HTML evidence page; escaping is a security requirement), and 0003
+  (three-verdict rubric and acceptance bar). PRs #1, #2 and #3 are merged; ticket 11 no
+  longer blocks the docs-gap ticket.
+- **Verdict rubric (2026-12-19).** V1 emits one deterministic verdict per message —
+  `phishing`, `cannot tell`, or `clean` — from a fixed truth table: any positive signal
+  (trusted top-most auth failure, non-list address mismatch, lookalike/punycode sender or URL
+  host against a configured protected-domain list) gives `phishing`; otherwise a trusted
+  top-most `Authentication-Results` on a parseable message gives `clean`; otherwise
+  `cannot tell`. The ten-email acceptance set is frozen from the two-source judge (4 obvious
+  phishing + 4 obvious clean + 2 hard phishing): zero errors on the eight obvious, at most one
+  `cannot tell` on the hard pair, never `clean` on a phishing sample. Detail in
+  [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md).
 - **Public surface (2026-12-13).** Two layers, one thread. This notebook stays private and
   owns the *why*: the map, tickets, kill criteria, dead ends, career notes. The tool's own
   repo, `Software and AI Engineering Course/phishing-triage/`, owns the *what*: code, README,
@@ -136,7 +146,8 @@ Frontier and blocked list live here because a markdown tracker has no query UI.
 - [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) —
   **resolved 2026-12-19: public MIT repo live at <https://github.com/cybernuel2005/phishing-triage>,
   PRs #1 and #2 merged; loop 1 by his hands, loop 2 agent-run at his request**
-- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — frontier
+- [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — **resolved
+  2026-12-19: three-label truth-table rubric, frozen ten-email acceptance set, no-false-clean bar**
 - [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — frontier,
   unblocked 2026-12-19
 
