@@ -170,7 +170,7 @@ PHASE 2 (Weeks 9–12): AI Application Security
 
 ## Where Emmanuel Is Right Now
 
-**Current effort (2026-12-14):** project-led. The active map is
+**Current effort (2026-12-19):** project-led. The active map is
 [issues/07-phishing-triage-project-path.md](issues/07-phishing-triage-project-path.md) — a
 phishing-report triage CLI: point it at a folder of exported `.eml` files, get a ranked triage
 queue and one self-contained HTML evidence page per message, whose LLM layer becomes a real
@@ -201,11 +201,19 @@ Levels 0–15 are written up.
   owns the *what*. One tagged release and one post per milestone.
 - The machine runs **CPython 3.14.5**; every mention of 3.11 in this repo has been corrected.
 
+- **Public repo is live (2026-12-19).** Sibling repo
+  <https://github.com/cybernuel2005/phishing-triage> (public, MIT, `main`) carries `LICENSE`,
+  `.gitignore`, README skeleton and `docs/decisions/` 0001–0002. Two PRs merged:
+  #1 (parsing decisions) and #2 (HTML evidence page + escaping). **Ticket 11 is resolved**,
+  with a caveat recorded in it: loop 1 was Emmanuel's hands; the second loop was agent-run at
+  his request, so a from-memory loop at the next session would settle the "lands" half.
+
 **Next session task:** the two frontier tickets are
 [What exactly counts as a correct verdict?](issues/10-definition-of-correct-verdict.md)
 (a conversation with him: label set, rubric table, which ten emails, what "looks clean" means)
-and [Bootstrap the public repo and run the git loop by hand](issues/11-bootstrap-repo-and-git-loop.md)
-(his hands, not the agent's). Ticket 12, the upstream docs gap, unblocks the moment 11 resolves.
+and [Which unclaimed docs gap becomes the outside judge?](issues/12-choose-upstream-docs-gap.md)
+(unblocked 2026-12-19: pick Garak's TBSA docs issue or Guardrails AI's validator-listing issue).
+Optionally open with a from-memory branch/PR loop to close ticket 11's caveat.
 
 **Open debt:** the corpus probe script was written by the agent at his request, so the
 explain-back for it is **outstanding**, recorded in

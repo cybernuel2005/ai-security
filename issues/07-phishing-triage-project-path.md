@@ -97,6 +97,11 @@ no ticket existed when they were made.
   is what a helpdesk person actually faces after a report wave. Consequence: the queue summary
   — counts by verdict and a suggested triage order — is part of v1, not a later nicety.
   Revisit if the real-user test shows people triage one message at a time anyway.
+- **Public repo bootstrapped (2026-12-19).** <https://github.com/cybernuel2005/phishing-triage>
+  is public under MIT on `main`, with `LICENSE`, `.gitignore`, the README skeleton and
+  `docs/decisions/` opened by records 0001 (raw bytes + top-most `Authentication-Results`)
+  and 0002 (self-contained HTML evidence page; escaping is a security requirement).
+  PRs #1 and #2 are merged; ticket 11 no longer blocks the docs-gap ticket.
 - **Public surface (2026-12-13).** Two layers, one thread. This notebook stays private and
   owns the *why*: the map, tickets, kill criteria, dead ends, career notes. The tool's own
   repo, `Software and AI Engineering Course/phishing-triage/`, owns the *what*: code, README,
@@ -128,9 +133,12 @@ Frontier and blocked list live here because a markdown tracker has no query UI.
   2026-12-13: kill criterion tripped, 0 of 4,396 messages carry auth headers**
 - [Which corpus, if any, can judge check one?](13-which-corpus-can-judge-check-one.md) —
   **resolved 2026-12-14: no single corpus; a documented two-source judge**
-- [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) — frontier
+- [Bootstrap the public repo and run the git loop by hand](11-bootstrap-repo-and-git-loop.md) —
+  **resolved 2026-12-19: public MIT repo live at <https://github.com/cybernuel2005/phishing-triage>,
+  PRs #1 and #2 merged; loop 1 by his hands, loop 2 agent-run at his request**
 - [What exactly counts as a correct verdict?](10-definition-of-correct-verdict.md) — frontier
-- [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — blocked by 11
+- [Which unclaimed docs gap becomes the outside judge?](12-choose-upstream-docs-gap.md) — frontier,
+  unblocked 2026-12-19
 
 ## Not yet specified
 
